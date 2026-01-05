@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>System Paused — Anime Everyday Glitches</title>
+  <meta name="description" content="System Paused — everyday life in anime… until reality buffers." />
+  <style>
+    :root{
+      --bg:#070a12;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(0,0,0,.35);
+      --line: rgba(255,255,255,.10);
+      --txt: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.62);
+      --muted2: rgba(255,255,255,.45);
+      --glow1: rgba(56,189,248,.35);
+      --glow2: rgba(99,102,241,.30);
+      --radius: 18px;
+      --radius2: 26px;
+      --shadow: 0 18px 55px rgba(0,0,0,.45);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; overflow-x:hidden;
+      font-family: var(--sans);
+      color:var(--txt);
+      background:
+        radial-gradient(1200px 800px at 50% -120px, var(--glow1), transparent 55%),
+        radial-gradient(900px 700px at 70% 10%, var(--glow2), transparent 55%),
+        linear-gradient(to bottom, rgba(255,255,255,.03), transparent 35%, rgba(255,255,255,.03)),
+        var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1120px; margin:0 auto; padding:24px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:14px 16px; border:1px solid var(--line); background:var(--panel);
+      border-radius: var(--radius2); box-shadow: var(--shadow);
+      position:sticky; top:14px; z-index:20; backdrop-filter: blur(10px);
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:40px; height:40px; border-radius: 16px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(56,189,248,.35), transparent 60%),
+        radial-gradient(circle at 70% 65%, rgba(99,102,241,.35), transparent 60%),
+        rgba(255,255,255,.05);
+      position:relative; overflow:hidden;
+    }
+    .logo::after{
+      content:""; position:absolute; inset:-2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.08) 0px,
+        rgba(255,255,255,.08) 1px,
+        transparent 2px,
+        transparent 6px
+      );
+      opacity:.33;
+      animation: scan 5.5s linear infinite;
+      mix-blend-mode: overlay;
+    }
+    @keyframes scan{0%{transform:translateY(-12px)}100%{transform:translateY(12px)}}
+    .brand h1{margin:0; font-size:15px; letter-spacing:.2px}
+    .brand p{margin:2px 0 0; font-size:12px; color:var(--muted2)}
+    .nav{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end}
+    .chip{
+      font-size:13px; padding:10px 12px;
+      border:1px solid var(--line); background:rgba(255,255,255,.05);
+      border-radius: 14px; color:var(--muted);
+      transition: .2s ease;
+    }
+    .chip:hover{background:rgba(255,255,255,.09); transform: translateY(-1px)}
+    .hero{
+      margin-top:26px;
+      display:grid; gap:16px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    @media (max-width: 940px){ .hero{grid-template-columns:1fr} }
+    .card{
+      border:1px solid var(--line);
+      background: var(--panel);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-inner{padding:22px}
+    .kicker{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      font-family: var(--mono);
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      border-radius: 999px;
+    }
+    .dot{width:7px; height:7px; border-radius:50%}
+    .dot.a{background: rgba(34,197,94,.85)}
+    .dot.b{background: rgba(251,191,36,.85)}
+    .dot.c{background: rgba(56,189,248,.90)}
+    .title{
+      margin:12px 0 6px;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: -0.9px;
+    }
+    .sub{margin:0; color:var(--muted); font-size:15px; line-height:1.6; max-width: 64ch}
+    .cta-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px; border-radius: 16px; border:1px solid var(--line);
+      background: rgba(255,255,255,.06); color: rgba(255,255,255,.85);
+      font-size: 14px; font-weight:600;
+      transition: .2s ease;
+      cursor:pointer;
+    }
+    .btn:hover{background: rgba(255,255,255,.10); transform: translateY(-1px)}
+    .btn.primary{
+      background: rgba(255,255,255,.92);
+      color:#0b1020;
+      border-color: rgba(255,255,255,.92);
+    }
+    .btn.primary:hover{opacity:.92}
+    .btn.small{padding:10px 12px; font-size:13px; border-radius: 14px}
+    .field label{display:block; font-size:12px; color:var(--muted2); margin:0 0 7px}
+    .field input, .field textarea{
+      width:100%;
+      padding:12px 12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.30);
+      color: rgba(255,255,255,.88);
+      border-radius: 16px;
+      outline:none;
+      font-size: 14px;
+    }
+    .field textarea{min-height:120px; resize:vertical; font-family:var(--mono); font-size:12.5px; line-height:1.5}
+    .field input::placeholder, .field textarea::placeholder{color:rgba(255,255,255,.32)}
+    .toast{
+      margin-top:10px; padding:12px 12px;
+      border-radius: 16px; border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.70);
+      display:none;
+    }
+    section{margin-top:22px}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin: 0 0 10px;
+    }
+    .section-title h2{margin:0; font-size:16px; letter-spacing:-.2px; color: rgba(255,255,255,.88)}
+    .section-title p{margin:0; font-size:13px; color:var(--muted2)}
+    .grid{
+      margin-top:18px;
+      display:grid; gap:14px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 980px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 620px){.grid{grid-template-columns:1fr}}
+    .ep{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius: 22px;
+      overflow:hidden;
+      transition:.22s ease;
+      position:relative;
+    }
+    .ep:hover{transform: translateY(-2px); background: rgba(255,255,255,.07)}
+    .thumb{
+      height:152px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03)),
+        radial-gradient(circle at 22% 30%, rgba(56,189,248,.18), transparent 55%),
+        radial-gradient(circle at 70% 65%, rgba(99,102,241,.22), transparent 58%);
+      border-bottom:1px solid var(--line);
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb::after{
+      content:""; position:absolute; inset:-2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.10) 0px,
+        rgba(255,255,255,.10) 1px,
+        transparent 2px,
+        transparent 8px
+      );
+      opacity:.18;
+      animation: scan 6.4s linear infinite;
+      mix-blend-mode: overlay;
+    }
+    .badge{
+      position:absolute; top:12px; left:12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding:7px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.35);
+      color: rgba(255,255,255,.75);
+    }
+    .meta{padding:14px 14px 16px}
+    .meta h3{margin:0; font-size:16px; letter-spacing:-.2px}
+    .meta p{margin:7px 0 0; color:var(--muted); font-size:13px; line-height:1.45}
+    .row{
+      margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      color:rgba(255,255,255,.65); font-size:12px; font-family: var(--mono);
+    }
+    .two-col{display:grid; gap:14px; grid-template-columns: 1fr 1fr}
+    @media (max-width: 940px){.two-col{grid-template-columns:1fr}}
+    .list{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px}
+    .li{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      padding:14px 14px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+    }
+    .li b{font-size:13px}
+    .li span{font-size:13px; color:var(--muted)}
+    .mono{font-family:var(--mono)}
+    .footer{
+      margin: 28px 0 16px;
+      text-align:center;
+      color: rgba(255,255,255,.45);
+      font-size: 13px;
+    }
+    /* subtle “pause glitch” animation on title */
+    .glitch{
+      position:relative;
+      display:inline-block;
+    }
+    .glitch::before, .glitch::after{
+      content:attr(data-text);
+      position:absolute; left:0; top:0; width:100%;
+      opacity:.22; pointer-events:none;
+      clip-path: inset(0 0 0 0);
+    }
+    .glitch::before{transform: translate(1px,0); color: rgba(56,189,248,.9)}
+    .glitch::after{transform: translate(-1px,0); color: rgba(99,102,241,.9)}
+    .glitch.pause::before{
+      animation: slice 900ms steps(2,end) 1;
+    }
+    .glitch.pause::after{
+      animation: slice 900ms steps(2,end) 1;
+    }
+    @keyframes slice{
+      0%{clip-path: inset(10% 0 80% 0)}
+      20%{clip-path: inset(62% 0 8% 0)}
+      40%{clip-path: inset(35% 0 40% 0)}
+      60%{clip-path: inset(78% 0 6% 0)}
+      80%{clip-path: inset(18% 0 62% 0)}
+      100%{clip-path: inset(0 0 0 0)}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>System Paused</h1>
+          <p>everyday life — anime — reality buffers</p>
+        </div>
+      </div>
+      <div class="nav">
+        <a class="chip" href="#episodes">Episodes</a>
+        <a class="chip" href="#prompts">Prompt Builder</a>
+        <a class="chip" href="#schedule">Schedule</a>
+        <a class="chip" href="#links">Links</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="card">
+        <div class="card-inner">
+          <div class="kicker">
+            <span class="pill"><span class="dot a"></span> STATUS: ONLINE</span>
+            <span class="pill"><span class="dot b"></span> MODE: ANIME</span>
+            <span class="pill"><span class="dot c"></span> EVENT: BUFFERING</span>
+          </div>
+
+          <div class="title">
+            <span id="glitchTitle" class="glitch" data-text="SYSTEM PAUSED">SYSTEM PAUSED</span>
+          </div>
+          <p class="sub">
+            Everyday moments in anime… until the world freezes for a beat.
+            A vending machine hums. A crosswalk stalls at 99%. Someone blinks and the frame never updates.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#episodes">Watch the Drops</a>
+            <button class="btn" id="copyTagline">Copy tagline</button>
+            <a class="btn" href="#prompts">Make a new episode</a>
+          </div>
+
+          <div style="margin-top:14px" class="pill mono">
+            tagline: “Anime life. One wrong detail. Reality pauses.”
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="section-title" style="margin-bottom:14px">
+            <div>
+              <h2>Drop alerts</h2>
+              <p>demo capture (front-end). hook up later to Mailchimp/ConvertKit.</p>
+            </div>
+          </div>
+          <form id="emailForm">
+            <div class="field">
+              <label>Email</label>
+              <input id="email" placeholder="you@domain.com" />
+            </div>
+            <div style="margin-top:10px">
+              <button class="btn primary" type="submit" style="width:100%">Notify me</button>
+            </div>
+            <div class="toast" id="toast">Saved. (Demo)</div>
+          </form>
+
+          <div style="margin-top:14px" class="pill mono">
+            CTA: “If this felt familiar… follow before it happens again.”
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="episodes">
+      <div class="section-title">
+        <div>
+          <h2>Episodes</h2>
+          <p>Everyday scenario → anime style → 1–2 second “pause” anomaly.</p>
+        </div>
+        <button class="btn small" id="shuffle">Shuffle</button>
+      </div>
+
+      <div class="grid" id="epGrid"></div>
+    </section>
+
+    <section id="prompts">
+      <div class="section-title">
+        <div>
+          <h2>Prompt Builder</h2>
+          <p>Generate a copy-paste prompt for your anime “System Paused” clip.</p>
+        </div>
+        <button class="btn small" id="copyPrompt">Copy prompt</button>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-inner">
+            <div class="field">
+              <label>Everyday setting</label>
+              <input id="setting" placeholder="e.g., convenience store checkout line" />
+            </div>
+            <div class="field" style="margin-top:10px">
+              <label>Main character</label>
+              <input id="character" placeholder="e.g., tired college student with headphones" />
+            </div>
+            <div class="field" style="margin-top:10px">
+              <label>Pause anomaly (the “wrong” detail)</label>
+              <input id="anomaly" placeholder="e.g., the world freezes but the soda fizz keeps animating" />
+            </div>
+            <div class="field" style="margin-top:10px">
+              <label>Camera + vibe</label>
+              <input id="camera" placeholder="e.g., anime cinematic, shallow depth of field, soft bloom, subtle scanlines" />
+            </div>
+            <div class="field" style="margin-top:10px">
+              <label>Ending comment bait</label>
+              <input id="bait" placeholder="e.g., “Have you ever had this happen in real life?”" />
+            </div>
+
+            <div class="cta-row" style="margin-top:12px">
+              <button class="btn primary" id="buildPrompt" type="button">Build prompt</button>
+              <button class="btn" id="pauseTitle" type="button">Trigger pause glitch</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="field">
+              <label>Copy-paste prompt</label>
+              <textarea id="promptOut" spellcheck="false" placeholder="Click “Build prompt”..."></textarea>
+            </div>
+            <div style="margin-top:10px" class="pill mono">
+              Tip: keep it 8s. Make the pause happen at ~4–6s. End on the bait line.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="section-title">
+        <div>
+          <h2>Posting schedule</h2>
+          <p>Simple cadence that fits short-form anime micro-stories.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-inner">
+            <ul class="list">
+              <li class="li"><div><b>Mon · 7:30 PM</b><div><span>Relatable place drop (strong hook)</span></div></div><span class="mono">POST</span></li>
+              <li class="li"><div><b>Tue · 12:15 PM</b><div><span>“Paused moment” (quiet eerie)</span></div></div><span class="mono">POST</span></li>
+              <li class="li"><div><b>Wed · 8:15 PM</b><div><span>Character POV + pause anomaly</span></div></div><span class="mono">POST</span></li>
+              <li class="li"><div><b>Thu · 12:15 PM</b><div><span>Comment-bait ending</span></div></div><span class="mono">POST</span></li>
+              <li class="li"><div><b>Fri · 9:10 PM</b><div><span>Best clip repost + stitch</span></div></div><span class="mono">BOOST</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="section-title" style="margin-bottom:10px">
+              <div>
+                <h2>Hook formula</h2>
+                <p>Keep it simple. Familiar → wrong → pause → question.</p>
+              </div>
+            </div>
+            <div class="pill mono">“I was doing [normal thing] when [tiny wrong detail]… then everything paused.”</div>
+            <div style="height:10px"></div>
+            <div class="pill mono">“Be honest — have you ever felt life buffer like this?”</div>
+            <div style="height:14px"></div>
+            <button class="btn" id="copyHook">Copy comment bait</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="links">
+      <div class="section-title">
+        <div>
+          <h2>Links</h2>
+          <p>Replace with your real socials.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-inner">
+            <div class="pill mono">TikTok: https://tiktok.com/@yourhandle</div><div style="height:10px"></div>
+            <div class="pill mono">Instagram: https://instagram.com/yourhandle</div><div style="height:10px"></div>
+            <div class="pill mono">YouTube: https://youtube.com/@yourhandle</div><div style="height:10px"></div>
+            <button class="btn" id="copyLinks">Copy links block</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="section-title" style="margin-bottom:10px">
+              <div>
+                <h2>Hashtag rotation</h2>
+                <p>Use 4–6. Keep 1–2 constant brand tags.</p>
+              </div>
+            </div>
+            <div class="pill mono">#SystemPaused #animeedit #animeaesthetic #weirdcore #liminal #shortfilm</div>
+            <div style="height:12px"></div>
+            <button class="btn" id="copyTags">Copy hashtags</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">© <span id="year"></span> System Paused · “Anime life. One wrong detail. Reality pauses.”</div>
+  </div>
+
+  <script>
+    const EPISODES = [
+      { id:"EP-001", title:"Crosswalk 99%", hook:"The walk sign hits 99%… then the whole street freezes — but the traffic light keeps blinking.", len:"0:08", badge:"NEW" },
+      { id:"EP-002", title:"Vending Machine Loop", hook:"Coins drop. The drink falls. The frame pauses. The fizz animation keeps going forever.", len:"0:08", badge:"HOT" },
+      { id:"EP-003", title:"Train Station Buffer", hook:"Announcement repeats the same syllable. Everyone stops moving. A single flyer keeps fluttering.", len:"0:08", badge:"TREND" },
+      { id:"EP-004", title:"Checkout Scan Error", hook:"The barcode scanner beeps… and time pauses on the beep. The cashier’s smile never changes.", len:"0:08", badge:"NEW" },
+      { id:"EP-005", title:"School Hallway Freeze", hook:"Bell rings. Students stop mid-step. Only a locker door keeps slowly closing.", len:"0:08", badge:"COLD" },
+      { id:"EP-006", title:"Phone Refresh", hook:"Your feed says “Refreshing…” and the real world starts doing the same thing.", len:"0:08", badge:"HOT" },
+    ];
+
+    const $ = (id)=>document.getElementById(id);
+    const grid = $("epGrid");
+
+    function renderEpisodes(list){
+      grid.innerHTML = "";
+      list.forEach(e=>{
+        const card = document.createElement("div");
+        card.className = "ep";
+        card.innerHTML = `
+          <div class="thumb">
+            <div class="badge">${e.badge} · ${e.len}</div>
+          </div>
+          <div class="meta">
+            <h3>${e.title}</h3>
+            <p>${e.hook}</p>
+            <div class="row">
+              <span>${e.id}</span>
+              <span>anime · everyday · pause</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    renderEpisodes(EPISODES);
+
+    function copyText(text){
+      navigator.clipboard.writeText(text).catch(()=>{});
+    }
+
+    $("shuffle").addEventListener("click", ()=>{
+      const shuffled = [...EPISODES].sort(()=>Math.random()-0.5);
+      renderEpisodes(shuffled);
+    });
+
+    $("emailForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const val = $("email").value.trim();
+      if(!val) return;
+      $("email").value = "";
+      $("toast").style.display = "block";
+      setTimeout(()=> $("toast").style.display="none", 1400);
+    });
+
+    $("copyTagline").addEventListener("click", ()=>{
+      copyText("System Paused — Anime life. One wrong detail. Reality pauses.");
+    });
+
+    $("copyHook").addEventListener("click", ()=>{
+      copyText("Be honest — have you ever felt life buffer like this?");
+    });
+
+    $("copyTags").addEventListener("click", ()=>{
+      copyText("#SystemPaused #animeedit #animeaesthetic #weirdcore #liminal #shortfilm");
+    });
+
+    $("copyLinks").addEventListener("click", ()=>{
+      copyText("TikTok: https://tiktok.com/@yourhandle\nInstagram: https://instagram.com/yourhandle\nYouTube: https://youtube.com/@yourhandle");
+    });
+
+    function buildPrompt(){
+      const setting = $("setting").value.trim() || "[everyday setting]";
+      const character = $("character").value.trim() || "[main character]";
+      const anomaly = $("anomaly").value.trim() || "[pause anomaly]";
+      const camera = $("camera").value.trim() || "anime cinematic, soft bloom, subtle scanlines, crisp linework, smooth shading";
+      const bait = $("bait").value.trim() || "Have you ever felt life buffer like this?";
+
+      const out =
+`SYSTEM PAUSED — ANIME EVERYDAY GLITCH (8s)
+SETTING: ${setting}
+CHARACTER: ${character}
+
+STYLE: high-quality anime scene, cinematic framing, clean linework, smooth cel shading, subtle film grain, soft bloom, gentle chromatic aberration, light scanlines, modern anime look (NOT realistic), moody but relatable everyday vibe.
+
+CAMERA: ${camera}. Start normal for 2–3s.
+
+PAUSE EVENT (4–6s): ${anomaly}. Everything else freezes for ~1–2 seconds like reality buffered. Keep it subtle and eerie, not comedic. Add a faint UI “PAUSED” feel without big text.
+
+AUDIO: quiet city/room tone + faint digital stutter + one soft “click” at the pause, then ambience returns.
+
+ENDING (last second): character notices something tiny is still moving (a flicker, fizz, blinking light).
+ON-SCREEN / CAPTION: “${bait}”`;
+
+      $("promptOut").value = out;
+    }
+
+    $("buildPrompt").addEventListener("click", buildPrompt);
+    $("copyPrompt").addEventListener("click", ()=>{
+      const text = $("promptOut").value.trim();
+      if(text) copyText(text);
+    });
+
+    function triggerPauseGlitch(){
+      const el = $("glitchTitle");
+      el.classList.remove("pause");
+      void el.offsetWidth;
+      el.classList.add("pause");
+    }
+    $("pauseTitle").addEventListener("click", triggerPauseGlitch);
+
+    $("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
